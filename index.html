@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anmälan</title>
+  <style>
+    body {
+      background-color: #000;
+      color: #fff;
+      font-family: "Courier New", monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 1em;
+    }
+
+    form {
+      width: 100%;
+      max-width: 320px;
+      background: #111;
+      padding: 1.5em;
+      box-shadow: 0 0 8px #333;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 1em;
+      color: #0f0;
+      font-size: 1.2em;
+      letter-spacing: 1px;
+    }
+
+    label {
+      display: block;
+      margin-top: 1em;
+      font-size: 0.9em;
+    }
+
+    input {
+      width: 100%;
+      background-color: #fff;
+      color: #000;
+      border: none;
+      padding: 0.6em;
+      font-family: "Courier New", monospace;
+      font-size: 1em;
+      box-shadow: inset 0 0 3px #888;
+      border-radius: 2px;
+    }
+
+    button {
+      margin-top: 1.5em;
+      width: 100%;
+      padding: 0.8em;
+      font-family: "Courier New", monospace;
+      font-size: 1em;
+      background: #fff;
+      color: #000;
+      border: none;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+
+    button:hover {
+      background: #ccc;
+    }
+
+    #message {
+      margin-top: 1em;
+      font-size: 0.9em;
+      color: #0f0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <form id="dataForm">
+    <h2>ANMÄLAN</h2>
+
+    <label for="namn">Namn:</label>
+    <input type="text" id="namn" name="namn" required>
+
+    <label for="email">E-post:</label>
+    <input type="email" id="email" name="email" required>
+
+    <button type="submit">SKICKA</button>
+    <div id="message"></div>
+  </form>
+
+  <script>
+    const scriptURL = "https://script.google.com/macros/s/AKfycbzlLP8V3kpbQ3yQNugbNhJROj_a8fQp4Tu7EnX7nI33_J3cKtr1wEgMipHpxy6XErpajw/exec"; // ← klistra in din Google-webapp-URL
+
+    const form = document.getElementById('dataForm');
+    const msg = document.getElementById('message');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+
+      const formData = new FormData(form);
+
+      fetch(scriptURL, {
+        method: 'POST',
+        body: formData
+      })
+      .then(res => res.text())
+      .then(text => {
+        msg.textContent = "Tack! Dina uppgifter har sparats.";
+        form.reset();
+      })
+      .catch(err => {
+        console.error('Fetch-fel:', err);
+        msg.textContent = "Fel vid anslutning till servern.";
+      });
+    });
+  </script>
+
+</body>
+</html>
